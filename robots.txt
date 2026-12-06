@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-# Replace YOUR-DOMAIN.example with your real domain before publishing
-Sitemap: https://YOUR-DOMAIN.example/sitemap.xml
+Sitemap: https://www.sreedev.in/sitemap.xml

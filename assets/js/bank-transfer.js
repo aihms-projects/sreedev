@@ -1,0 +1,1 @@
+document.querySelectorAll(".copy-btn").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)}catch(e){window.prompt("Copy value",b.dataset.copy)}}));
