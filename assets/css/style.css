@@ -20,3 +20,25 @@
 /* Legal policy pages */
 .footer-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .legal-content{max-width:850px}.legal-content h2{font-size:1.3rem;margin:30px 0 10px}.legal-content p{line-height:1.8;overflow-wrap:anywhere}@media(max-width:850px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.footer-grid{grid-template-columns:1fr}}
+
+/* Homepage Hero B2B Enhancement (Task 01) */
+.hero-b2b{padding:72px 0 76px}
+.hero-b2b .hero-grid{grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero-b2b h1{font-size:clamp(2.05rem,3.6vw,3.15rem);line-height:1.14;margin:.38em 0 .42em}
+.hero-b2b .hero-copy p{font-size:1.04rem;line-height:1.7;max-width:570px;color:#cbd5e1}
+.hero-b2b .hero-actions{margin-top:26px;gap:12px}
+.hero-wa-wrap{margin-top:16px}
+.hero-wa-link{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;color:#e2e8f0;padding:7px 14px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff24;transition:.2s}
+.hero-wa-link:hover{background:#20b45a26;border-color:#20b45a80;color:#fff;transform:translateY(-1px)}
+.hero-wa-link .wa-dot{color:#4ade80;font-size:1rem;line-height:1}
+.hero-showcase{padding:18px;border-radius:20px}
+.hero-media{margin:0;border-radius:14px;overflow:hidden;border:1px solid #ffffff22;background:#0b1220}
+.hero-media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hero-verticals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.hero-vertical-card{background:#0f172ab3;border:1px solid #ffffff1f;border-radius:13px;padding:15px 16px}
+.vertical-badge{display:inline-block;font-size:.73rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#ffae72;margin-bottom:9px}
+.hero-vertical-card ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.hero-vertical-card li{position:relative;padding-left:15px;font-size:.83rem;line-height:1.4;color:#e2e8f0}
+.hero-vertical-card li::before{content:"•";position:absolute;left:0;color:var(--orange);font-weight:800}
+@media(max-width:960px){.hero-b2b .hero-grid{grid-template-columns:1fr;gap:34px}.hero-b2b .hero-copy p{max-width:100%}}
+@media(max-width:560px){.hero-b2b{padding:52px 0 56px}.hero-showcase{padding:14px}.hero-verticals{grid-template-columns:1fr}}
