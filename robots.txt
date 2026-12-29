@@ -1,5 +1,14 @@
-#s
-
 User-agent: *
 Allow: /
+Allow: /assets/
+
+Disallow: /api/
+Disallow: /cloudflare-worker/
+Disallow: /_backup_task01/
+Disallow: /_backup_task02/
+Disallow: /_backup_task03/
+Disallow: /_backup_task05/
+Disallow: /_backup_task06/
+Disallow: /_backup_task07/
+
 Sitemap: https://www.sreedev.in/sitemap.xml
