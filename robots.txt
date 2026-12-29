@@ -1,3 +1,5 @@
+#s
+
 User-agent: *
 Allow: /
 Sitemap: https://www.sreedev.in/sitemap.xml
