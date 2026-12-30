@@ -21,13 +21,26 @@ document.addEventListener('DOMContentLoaded',()=>{
     const txt=a.textContent.toLowerCase();
     if(txt.includes('catalogue')||txt.includes('catalog')){trackEvent('catalogue_request',{cta_text:a.textContent.trim()});}
   }));
+  document.querySelectorAll('[data-filter-group]').forEach(group=>{
+    const targetSel=group.dataset.filterGroup;
+    const items=document.querySelectorAll(targetSel+' [data-cat]');
+    group.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+      group.querySelectorAll('[data-filter]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const val=btn.dataset.filter;
+      items.forEach(item=>{
+        if(val==='all'||item.dataset.cat.split(',').includes(val)){item.classList.remove('is-hidden');}
+        else{item.classList.add('is-hidden');}
+      });
+    }));
+  });
   document.querySelectorAll('[data-inquiry]').forEach(el=>el.addEventListener('click',()=>{
     const item=el.dataset.inquiry||'';
     const kind=el.dataset.kind||'Bulk price / sample';
     const lower=(item+' '+kind).toLowerCase();
     if(lower.includes('catalogue')||lower.includes('catalog')){
       trackEvent('catalogue_request',{item_name:item});
-    }else if(lower.includes('demo')||lower.includes('pms')||lower.includes('channel')||lower.includes('booking')||lower.includes('rfid')||lower.includes('grms')||lower.includes('dnd')||lower.includes('aihms')||lower.includes('safe')){
+    }else if(lower.includes('demo')||lower.includes('pms')||lower.includes('channel')||lower.includes('booking')||lower.includes('rfid')||lower.includes('grms')||lower.includes('dnd')||lower.includes('aihms')||lower.includes('safe')||lower.includes('minibar')||lower.includes('hair')||lower.includes('television')||lower.includes('telephone')||lower.includes('energy')){
       trackEvent('technology_demo_request',{item_name:item});
     }else{
       trackEvent('amenities_quote_request',{item_name:item});
@@ -39,12 +52,24 @@ document.addEventListener('DOMContentLoaded',()=>{
     e.preventDefault();
     if(!form.reportValidity())return;
     const data=new FormData(form);
-    const name=String(data.get('name')||'').trim(),property=String(data.get('property')||'').trim(),phone=String(data.get('phone')||'').replace(/\s|-/g,'');
+    const name=String(data.get('name')||'').trim();
+    const property=String(data.get('property')||'').trim();
+    const email=String(data.get('email')||'').trim();
+    const phone=String(data.get('phone')||'').replace(/\s|-/g,'');
     if(!/^(?:\+?91)?[6-9]\d{9}$/.test(phone)){toast('Please enter a valid 10-digit Indian mobile number.');form.querySelector('[name=phone]').focus();return}
     const category=String(data.get('category')||'');
-    trackEvent('generate_lead',{form_type:'b2b_quote',requirement_category:category,room_count:String(data.get('rooms')||'')});
-    const message=['*SREE DEV HOSPITALITY — B2B Quote Request*','','Contact Person: '+name,'Property: '+property,'Phone / WhatsApp: '+phone,'Requirement: '+category,'Number of Rooms: '+data.get('rooms'),'Notes / Branding: '+(String(data.get('notes')||'').trim()||'Not specified'),'','Please share your catalog, pricing and next steps.'].join('\n');
-    whatsapp(message,'lead_form');
+    const rooms=String(data.get('rooms')||'');
+    const location=String(data.get('location')||'').trim();
+    const notes=String(data.get('notes')||'').trim();
+    trackEvent('generate_lead',{form_type:'b2b_quote',requirement_category:category,room_count:rooms});
+    const lines=['*SREE DEV HOSPITALITY — B2B Quote Request*','','Contact Person: '+name,'Property / Company: '+property];
+    if(email)lines.push('Email: '+email);
+    lines.push('Phone / WhatsApp: '+phone);
+    if(category)lines.push('Product Interest: '+category);
+    if(rooms)lines.push('Number of Rooms: '+rooms);
+    if(location)lines.push('Location: '+location);
+    lines.push('Message / Notes: '+(notes||'Not specified'),'','Please share your catalogue, pricing and next steps.');
+    whatsapp(lines.join('\n'),'lead_form');
     toast('Inquiry prepared! Please press Send in WhatsApp to complete your request.');
   }));
 });
